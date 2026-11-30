@@ -6,7 +6,7 @@ Language processing utilities for the Kalosm framework.
 The language part of Kalosm has a few core parts:
 - Models: [Text generation](ModelExt) and [embedding models](EmbedderExt)
 - Context: [Document collection](Document), [format support](FsDocument), [search](SearchQuery) and [chunking](Chunker) 
-- Integrations: [SurrealDB](DocumentTable), [Serper](SearchQuery), and other integrations
+- Integrations: [SurrealDB](DocumentTable), [Serper](SearchQuery), [Keenable](KeenableSearchQuery), and other integrations
 
 
 ## Text Generation Models
