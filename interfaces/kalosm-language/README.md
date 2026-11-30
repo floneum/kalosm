@@ -6,7 +6,7 @@ Language processing utilities for the Kalosm framework.
 The language part of Kalosm has a few core parts:
 - Models: [Text generation](prelude::ModelExt) and [embedding models](prelude::EmbedderExt)
 - Context: [Document collection](prelude::Document), [format support](prelude::FsDocument), [search](prelude::SearchQuery) and [chunking](prelude::Chunker)
-- Integrations: SurrealDB, [Serper](prelude::SearchQuery), and other integrations
+- Integrations: SurrealDB, [Serper](prelude::SearchQuery), [Keenable](prelude::KeenableSearchQuery), and other integrations
 
 ## Text Generation Models
 
