@@ -185,6 +185,11 @@ impl IntoDocuments for KeenableSearchQuery<'_> {
     type Error = ExtractDocumentError;
 
     async fn into_documents(self) -> Result<Vec<Document>, Self::Error> {
+        // Asking for zero documents should not send a (billed) search request.
+        if self.top == 0 {
+            return Ok(Vec::new());
+        }
+
         let search_results = keenable_search(self.api_key, self.query, self.top).await?;
 
         let mut documents = vec![];
@@ -263,6 +268,17 @@ mod keenable_tests {
         assert_eq!(parsed.results[0].url, "https://www.rust-lang.org/");
         assert_eq!(parsed.results[1].title, "");
     }
+}
+
+#[cfg(all(test, feature = "tokio"))]
+#[tokio::test]
+async fn keenable_zero_top_skips_request() {
+    // No request is sent, so an invalid key still returns an empty list.
+    let documents = KeenableSearchQuery::new("rust", "not-a-real-key", 0)
+        .into_documents()
+        .await
+        .unwrap();
+    assert!(documents.is_empty());
 }
 
 #[cfg(all(test, feature = "tokio"))]
